@@ -37,19 +37,38 @@ CVE-2026-78661
 # - clears when a Task release links go-jose >= 4.1.6.
 CVE-2026-116587
 
-# --- The bundled npm CLI (/usr/local/lib/node_modules/npm/node_modules) ships undici
-# 6.29.0 (6.29.1 fixes). Only node-gyp's header download uses it - npm's
-# registry client runs on minipass-fetch. CVE-2026-109869 (DoS via an unhandled
-# stream error) and CVE-2026-87018 (crash on a TLS 1.2 renegotiation to a
-# mismatched certificate) need a hostile header server; the worst case is one
-# failed native-addon build on the single-tenant worker. CVE-2026-109383 (Agent
-# drops a function-valued tls option such as checkServerIdentity) needs a tls
-# callback, and node-gyp passes TLS settings only through connect, requestTls
-# and proxyTls. npm 12.2.1, the worker's pin and the latest release, still
-# bundles 6.29.0 - clears when an npm release bundles undici >= 6.29.1.
-CVE-2026-109869
-CVE-2026-87018
-CVE-2026-109383
+# --- The bundled npm CLI (12.2.3, the worker's pin and the latest release)
+# ships tar 7.5.22 (/usr/local/lib/node_modules/npm/node_modules/tar), and npm
+# 12 still declares tar ^7.5.22. The node-tar advisories published 2026-12-01
+# to 2026-12-05 are fixed only in the 8.0 line (8.0.2 for CVE-2026-140240;
+# CVE-2026-140242 also in 7.5.24). npm uses tar to unpack registry tarballs and
+# node-gyp uses it to unpack Node headers. Every finding needs a hostile
+# archive: symlink and linkpath escapes from the extraction directory, PAX and
+# GNU header parsing differentials, and memory, CPU or deadlock DoS. A hostile
+# package in a repo's dependency tree already runs code through its install
+# scripts on the single-tenant, disposable worker, so an extraction escape or a
+# crash gives it nothing more. CVE-2026-140229 is listed ahead of the scanner
+# DB. Clears when an npm release bundles tar >= 8.0.2.
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140235
+CVE-2026-140236
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140241
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140245
+CVE-2026-140246
+CVE-2026-140247
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252
 
 # --- The uv-managed CPython (/opt/python) bundles pip, whose _vendor tree pins
 # msgpack==1.1.2, setuptools==70.3.0 and urllib3==2.7.0 (pip/_vendor/vendor.txt
