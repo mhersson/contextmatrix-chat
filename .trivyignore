@@ -3,14 +3,6 @@
 # bare CVE id on its own line is what actively suppresses it. Review on each
 # worker-image bump and delete entries whose fix has shipped.
 
-# --- CVE-2026-78661 (quadratic text-node coalescing in the
-# golang.org/x/net/html parser, fixed in 0.62.0) is reported against gh
-# v2.103.3 (/usr/local/bin/gh, x/net v0.60.0), the worker's gh pin.
-# gh does not contain the vulnerable code: it links only the html tokenizer,
-# not html.Parse or the parser.
-# Clears when the gh pin links golang.org/x/net >= 0.62.0.
-CVE-2026-78661
-
 # --- The bundled npm CLI (12.2.3, the worker's pin and the latest release)
 # ships tar 7.5.22 (/usr/local/lib/node_modules/npm/node_modules/tar), and npm
 # 12 still declares tar ^7.5.22. The node-tar advisories published 2026-12-01
