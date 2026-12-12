@@ -3,9 +3,9 @@
 # Pinned toolchain versions, declared once as global ARGs and re-declared in the
 # stages that consume them. Override any of them at build time with --build-arg
 # when a newer release has been vetted; the Makefile passes matching values.
-ARG GO_VERSION=1.27.4
-ARG GO_SHA256_AMD64=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
-ARG GO_SHA256_ARM64=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92
+ARG GO_VERSION=1.27.5
+ARG GO_SHA256_AMD64=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+ARG GO_SHA256_ARM64=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
 ARG NODE_VERSION=26.12.1
 ARG NODE_SHA256_AMD64=0fd1eb7770598f52a21995edf6ed35fc690400fa437c2386af329519e9143132
 ARG NODE_SHA256_ARM64=a6c01af459dd8972ab3fb08ee5da81244d26ba8c4944a62d5bbba8c597ae154f
@@ -48,7 +48,7 @@ ARG CLAUDE_CODE_SHA512_ARM64=618369d68a7ced659c04413a8c2d6778e8cc0cf767e08cbe914
 # ---------------------------------------------------------------------------
 # build - compile the chat binary.
 # ---------------------------------------------------------------------------
-FROM golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS build
+FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

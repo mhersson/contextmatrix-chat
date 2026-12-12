@@ -9,13 +9,13 @@ HISTORY    := internal/buildinfo/history/merges.log
 
 # Pinned worker toolchain versions. Override on the command line
 # if a newer version has been vetted, e.g.
-#   make docker-worker GO_VERSION=1.27.5
+#   make docker-worker GO_VERSION=1.27.6
 # These values are passed into the Dockerfile as --build-args so the build is
 # reproducible from CI and local shells alike, except GOVULNCHECK_VERSION,
 # which CI reads directly.
-GO_VERSION            ?= 1.27.4
-GO_SHA256_AMD64       ?= 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
-GO_SHA256_ARM64       ?= 3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92
+GO_VERSION            ?= 1.27.5
+GO_SHA256_AMD64       ?= 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+GO_SHA256_ARM64       ?= 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
 NODE_VERSION          ?= 26.12.1
 NODE_SHA256_AMD64     ?= 0fd1eb7770598f52a21995edf6ed35fc690400fa437c2386af329519e9143132
 NODE_SHA256_ARM64     ?= a6c01af459dd8972ab3fb08ee5da81244d26ba8c4944a62d5bbba8c597ae154f

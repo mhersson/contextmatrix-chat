@@ -1,6 +1,6 @@
 module github.com/mhersson/contextmatrix-chat
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/knadh/koanf/parsers/yaml v1.1.1
