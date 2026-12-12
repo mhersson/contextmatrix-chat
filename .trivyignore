@@ -3,52 +3,19 @@
 # bare CVE id on its own line is what actively suppresses it. Review on each
 # worker-image bump and delete entries whose fix has shipped.
 
-# --- Task v3.54.0 (/usr/local/bin/task) is a prebuilt upstream release
-# compiled with Go 1.27.1 and golang.org/x/net v0.59.0. It is the latest
-# release; only Task's release pipeline can rebuild it. Task runs no server; it
-# reaches the network only to fetch remote Taskfiles (http, https or git
-# includes), and without a TTY it refuses an unpinned remote Taskfile unless
-# run with --yes or a trusted host.
-# CVE-2026-111943: x509 intermediate denylist; exposes only the https fetch.
-# CVE-2026-78667: Range-header DoS in http.ServeContent; Task serves no HTTP.
-# CVE-2026-78669: HTTP/2 CPU DoS; exposes only the remote-Taskfile fetch.
-# CVE-2026-97031: ECH memory DoS in a TLS server; Task runs no TLS server.
-# Clears when a Task release builds on Go >= 1.27.3 and golang.org/x/net
-# >= 0.60.0.
-CVE-2026-111943
-CVE-2026-78667
-CVE-2026-78669
-CVE-2026-97031
-
-# --- CVE-2026-78661 (quadratic text-node coalescing in the
-# golang.org/x/net/html parser, fixed in 0.62.0) is reported against gh
-# v2.103.3 (/usr/local/bin/gh, x/net v0.60.0) and Task v3.54.0 (x/net v0.59.0),
-# both the latest releases.
-# Neither binary contains the vulnerable code: gh links only the html
-# tokenizer, not html.Parse or the parser, and Task links no x/net/html at all.
-# Clears when gh and Task releases link golang.org/x/net >= 0.62.0.
-CVE-2026-78661
-
-# --- Task v3.54.0 (/usr/local/bin/task) links go-jose v4.1.4 through
-# hashicorp/go-getter's GCS getter (cloud.google.com/go/storage, grpc,
-# go-spiffe). CVE-2026-116587 (CPU DoS parsing a crafted RSA JWK, fixed in
-# 4.1.6) needs a JWK parse on that path; Task forces a git:: source on
-# go-getter, so the GCS getter never runs. Task v3.54.0 is the latest release
-# - clears when a Task release links go-jose >= 4.1.6.
-CVE-2026-116587
-
 # --- The bundled npm CLI (12.2.3, the worker's pin and the latest release)
 # ships tar 7.5.22 (/usr/local/lib/node_modules/npm/node_modules/tar), and npm
 # 12 still declares tar ^7.5.22. The node-tar advisories published 2026-12-01
-# to 2026-12-05 are fixed only in the 8.0 line (8.0.2 for CVE-2026-140240;
+# to 2026-12-07 are fixed only in the 8.0 line (8.0.2 for CVE-2026-140240;
 # CVE-2026-140242 also in 7.5.24). npm uses tar to unpack registry tarballs and
 # node-gyp uses it to unpack Node headers. Every finding needs a hostile
 # archive: symlink and linkpath escapes from the extraction directory, PAX and
 # GNU header parsing differentials, and memory, CPU or deadlock DoS. A hostile
 # package in a repo's dependency tree already runs code through its install
 # scripts on the single-tenant, disposable worker, so an extraction escape or a
-# crash gives it nothing more. CVE-2026-140229 is listed ahead of the scanner
-# DB. Clears when an npm release bundles tar >= 8.0.2.
+# crash gives it nothing more. Clears when an npm release bundles tar >= 8.0.2.
+CVE-2026-140118
+CVE-2026-140119
 CVE-2026-140229
 CVE-2026-140230
 CVE-2026-140231
@@ -70,23 +37,12 @@ CVE-2026-140250
 CVE-2026-140251
 CVE-2026-140252
 
-# --- The uv-managed CPython (/opt/python) bundles pip, whose _vendor tree pins
-# msgpack==1.1.2, setuptools==70.3.0 and urllib3==2.7.0 (pip/_vendor/vendor.txt
-# - Trivy reads the pins as installed packages). GHSA-6v7p-g79w-8964 (msgpack
-# Unpacker-reuse out-of-bounds read, fixed in 1.2.1) touches only pip's
-# deserialization of its own local HTTP cache. CVE-2026-114613 (msgpack
-# map-deserialization memory leak, fixed in 1.2.3) lives in msgpack's C
-# extension; pip vendors only the pure-Python fallback. CVE-2025-47273
-# (setuptools PackageIndex path traversal, fixed in 78.1.1) lives in
-# package_index.py, which pip's vendored copy does not ship - only the
-# pkg_resources subset of setuptools is vendored. CVE-2026-97687 (HTTPS-proxy
-# TLS configuration override) and CVE-2026-97689 (chunk-parser memory DoS),
-# both fixed in urllib3 2.8.0, reach only pip's own index traffic; the worker
-# configures no proxy. The pins cannot be raised independently of pip, and the
-# latest pip (26.2.2) still carries all three - clears when a pip release
-# re-vendors msgpack >= 1.2.3, setuptools >= 78.1.1 and urllib3 >= 2.8.0.
-GHSA-6v7p-g79w-8964
-CVE-2026-114613
+# --- The uv-managed CPython (/opt/python) carries pip 26.3.1 (PIP_VERSION),
+# whose _vendor tree pins setuptools==70.3.0 (Trivy reads the vendored
+# packages from pip/_vendor/bom.cdx.json). CVE-2025-47273 (setuptools
+# PackageIndex path traversal, fixed in 78.1.1) lives in package_index.py,
+# which pip's vendored copy does not ship - only the pkg_resources subset of
+# setuptools is vendored. The pin cannot be raised independently of pip, and
+# pip 26.3.1 still vendors 70.3.0 - clears when a pip release re-vendors
+# setuptools >= 78.1.1.
 CVE-2025-47273
-CVE-2026-97687
-CVE-2026-97689
