@@ -14,15 +14,16 @@ CVE-2026-78661
 # --- The bundled npm CLI (12.2.3, the worker's pin and the latest release)
 # ships tar 7.5.22 (/usr/local/lib/node_modules/npm/node_modules/tar), and npm
 # 12 still declares tar ^7.5.22. The node-tar advisories published 2026-12-01
-# to 2026-12-05 are fixed only in the 8.0 line (8.0.2 for CVE-2026-140240;
+# to 2026-12-07 are fixed only in the 8.0 line (8.0.2 for CVE-2026-140240;
 # CVE-2026-140242 also in 7.5.24). npm uses tar to unpack registry tarballs and
 # node-gyp uses it to unpack Node headers. Every finding needs a hostile
 # archive: symlink and linkpath escapes from the extraction directory, PAX and
 # GNU header parsing differentials, and memory, CPU or deadlock DoS. A hostile
 # package in a repo's dependency tree already runs code through its install
 # scripts on the single-tenant, disposable worker, so an extraction escape or a
-# crash gives it nothing more. CVE-2026-140229 is listed ahead of the scanner
-# DB. Clears when an npm release bundles tar >= 8.0.2.
+# crash gives it nothing more. Clears when an npm release bundles tar >= 8.0.2.
+CVE-2026-140118
+CVE-2026-140119
 CVE-2026-140229
 CVE-2026-140230
 CVE-2026-140231
