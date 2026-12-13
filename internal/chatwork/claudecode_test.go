@@ -307,6 +307,18 @@ func TestClaudeCodeSpec(t *testing.T) {
 	assert.Equal(t, claudeCodeEnv(cfg, bashEnv), spec.Env)
 }
 
+func TestClaudeCodeSpecKeepsModelAlias(t *testing.T) {
+	t.Setenv("CMX_TASK_SKILLS_DIR", "")
+	t.Setenv("TMPDIR", t.TempDir())
+
+	ts, _ := localTools("")
+	cfg := testCfg()
+	cfg.Model = "opus"
+
+	spec := claudeCodeSpec(cfg, tools.NewRegistry(ts...), nil, events.NewEmitter(nil, nil), nil)
+	assert.Equal(t, "opus", spec.Model)
+}
+
 func TestClaudeCodeSpecOmitsEmptyHeaders(t *testing.T) {
 	t.Setenv("CMX_TASK_SKILLS_DIR", "")
 	t.Setenv("TMPDIR", t.TempDir())

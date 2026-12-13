@@ -107,6 +107,7 @@ func TestClaudeCodeFilterWriter(t *testing.T) {
 	awaiting := `{"seq":3,"kind":"state_change","data":{"state":"awaiting_human"}}` + "\n"
 	boardCall := `{"seq":4,"kind":"tool_call","data":{"name":"mcp__contextmatrix__list_cards"}}` + "\n"
 	otherCall := `{"seq":5,"kind":"tool_call","data":{"name":"Bash"}}` + "\n"
+	closingUsage := `{"seq":6,"kind":"usage","time":"2026-12-13T10:00:00Z","data":{"cache_creation_tokens":0,"cache_read_tokens":0,"completion_tokens":0,"cost_basis":"subscription","cost_usd":0.42,"model":"claude-opus-5-5","prompt_tokens":0}}` + "\n"
 
 	tests := []struct {
 		name  string
@@ -118,6 +119,7 @@ func TestClaudeCodeFilterWriter(t *testing.T) {
 		{"awaiting_human kept", awaiting, awaiting},
 		{"board tool_call dropped", boardCall, ""},
 		{"non-board tool_call kept", otherCall, otherCall},
+		{"zero-token usage with a cost kept", closingUsage, closingUsage},
 		{"mixed lines", stopDone + awaiting + boardCall + otherCall, awaiting + otherCall},
 	}
 

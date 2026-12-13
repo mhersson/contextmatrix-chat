@@ -2004,6 +2004,22 @@ func TestChatStart_ClaudeCodeEnv(t *testing.T) {
 	}
 }
 
+func TestChatStart_ClaudeCodeKeepsModelAlias(t *testing.T) {
+	srv, _, fe := newChatServer(t)
+	srv.llmProxy = nil
+
+	body := mustJSON(t, provisioned(protocol.ChatStartPayload{
+		SessionID:   testSession,
+		Model:       "opus",
+		LLMEndpoint: claudeCodeEndpoint(),
+	}))
+	w := httptest.NewRecorder()
+	srv.Routes().ServeHTTP(w, signedPostBody(t, "/chat/start", body))
+	require.Equal(t, http.StatusAccepted, w.Code)
+
+	assert.Equal(t, "opus", envToMap(fe.Launched()[0].Env)["CM_MODEL"])
+}
+
 func TestChatStart_ClaudeCodeEffortEnv(t *testing.T) {
 	claudeCodeWithEffort := func(effort string) *protocol.LLMEndpoint {
 		ep := claudeCodeEndpoint()
