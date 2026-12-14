@@ -58,8 +58,8 @@ github.com/mhersson/contextmatrix-backendkit v0.17.0 h1:ufRSFNEo7ICh+EaR1SVNqGer
 github.com/mhersson/contextmatrix-backendkit v0.17.0/go.mod h1:TdWC76x2eDY4vTGhK25VX4d2FIE5SNnCns7Ow2T+OxI=
 github.com/mhersson/contextmatrix-harness v0.29.0 h1:vWIZiTRnFCPP95jGM2N/yQQ9a0Jky/mtrarGFlJNNIw=
 github.com/mhersson/contextmatrix-harness v0.29.0/go.mod h1:+wjbJPFZEeKAitnDmb86ZwPhDHDARiHYa5gvWOSpg2g=
-github.com/mhersson/contextmatrix-protocol v0.49.0 h1:+j0gFPgdxR8O61Vj7SfveQ2gJAtjotBRi69AfTFTwJY=
-github.com/mhersson/contextmatrix-protocol v0.49.0/go.mod h1:CWj8ze/tokp49DQy+jLOFHRWYwvu9k/rz2DL5f5i0sU=
+github.com/mhersson/contextmatrix-protocol v0.50.0 h1:RDq6GpGcxx7RE6KJ8Xr3Rq4U6r3Px+s0JWYf1jEpQgg=
+github.com/mhersson/contextmatrix-protocol v0.50.0/go.mod h1:CWj8ze/tokp49DQy+jLOFHRWYwvu9k/rz2DL5f5i0sU=
 github.com/mhersson/contextmatrix-vendorkit v0.2.0 h1:n4F5JYbw7VV+hXI97IJORniNXsWjLRUSKOXGLSG/zHg=
 github.com/mhersson/contextmatrix-vendorkit v0.2.0/go.mod h1:nlfZ78zL0WfZpv+JYbIEsXc59uyxvYq661eKu7IrLCg=
 github.com/mitchellh/copystructure v1.2.0 h1:vpKXTN4ewci03Vljg/q9QvCGUDttBOGBIa15WveJJGw=
